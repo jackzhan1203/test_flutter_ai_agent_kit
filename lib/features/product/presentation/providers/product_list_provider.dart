@@ -127,6 +127,10 @@ class ProductListNotifier extends AsyncNotifier<ProductListState> {
             products: [...current.products, ...paged.products],
             total: paged.total,
             isLoadingMore: false,
+            // [current] 是請求送出前擷取的狀態，若上一次追加失敗過，
+            // 它身上還帶著那則錯誤訊息 —— 不清掉的話，重試成功後
+            // 商品是接上了，錯誤訊息卻還掛在清單尾端。
+            clearLoadMoreErrorMessage: true,
           ),
         );
       },
