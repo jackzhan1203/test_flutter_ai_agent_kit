@@ -14,6 +14,7 @@ import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_search_bar.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_skeleton.dart';
 import 'package:test_flutter_ai_agent_kit/router/router.dart';
+import 'package:test_flutter_ai_agent_kit/shared/providers/cart_provider.dart';
 
 /// 商品列表頁。搜尋、分類、兩種版面切換，捲動接近底部時自動載入下一批。
 class ProductListPage extends ConsumerStatefulWidget {
@@ -105,13 +106,6 @@ class _ProductListPageState extends ConsumerState<ProductListPage> {
     ref.read(productQueryProvider.notifier).clear();
   }
 
-  /// 購物車是純 UI，沒有後端。
-  void _showCartMessage() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('購物車功能尚未開放')),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     // 條件獨立於資料 —— 商品載入失敗時這裡照樣拿得到，搜尋框與 chip 不會消失。
@@ -120,6 +114,8 @@ class _ProductListPageState extends ConsumerState<ProductListPage> {
     final listAsync = ref.watch(productListProvider(query));
     // 與商品列表平行、互不影響，分類掛掉商品照常顯示。
     final categoriesAsync = ref.watch(productCategoryListProvider);
+    // 徽章只看件數，購物車內容變動不會讓整個列表重建。
+    final cartCount = ref.watch(cartItemCountProvider);
 
     // 包一層 GestureDetector：點搜尋框以外的地方就收起鍵盤。
     // 預設的 deferToChild 行為只會在沒有更深層的手勢接手時觸發，
@@ -163,9 +159,15 @@ class _ProductListPageState extends ConsumerState<ProductListPage> {
               ),
             ),
             IconButton(
-              onPressed: _showCartMessage,
+              onPressed: () => context.push(AppRouter.cart),
               tooltip: '購物車',
-              icon: const Icon(Icons.shopping_cart_outlined),
+              icon: Badge.count(
+                count: cartCount,
+                // 0 件時不該有一個顯示「0」的紅點。
+                isLabelVisible: cartCount > 0,
+                backgroundColor: AppColors.promotion,
+                child: const Icon(Icons.shopping_cart_outlined),
+              ),
             ),
           ],
           bottom: ProductCategoryChipBar(

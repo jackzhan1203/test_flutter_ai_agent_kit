@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:test_flutter_ai_agent_kit/core/theme/app_colors.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/data/models/product.dart';
+import 'package:test_flutter_ai_agent_kit/features/product/data/models/product_cart_x.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/providers/product_detail_provider.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_category_label.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_detail_action_bar.dart';
@@ -13,6 +15,8 @@ import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_review_tile.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_spec_row.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/stock_status_badge.dart';
+import 'package:test_flutter_ai_agent_kit/router/router.dart';
+import 'package:test_flutter_ai_agent_kit/shared/providers/cart_provider.dart';
 import 'package:test_flutter_ai_agent_kit/shared/widgets/price_text.dart';
 
 /// 標題列由完全透明轉成不透明所需的捲動距離。
@@ -56,13 +60,46 @@ class ProductDetailPage extends ConsumerWidget {
                   product.availabilityStatus != AvailabilityStatus.outOfStock,
               onServiceTap: () => _showMessage(context, '客服功能尚未開放'),
               onFavoriteTap: () => _showMessage(context, '已加入收藏'),
-              onAddToCart: () => _showMessage(context, '已加入購物車'),
-              onBuyNow: () => _showMessage(context, '立即購買功能尚未開放'),
+              onAddToCart: () => _addToCart(context, ref, product),
+              onBuyNow: () => _buyNow(context, ref, product),
             ),
     );
   }
 
-  /// 購物車與客服都是純 UI，沒有後端，一律以 SnackBar 回饋。
+  /// 加入購物車。
+  ///
+  /// 售完商品在 `ProductDetailActionBar` 就按不下這顆鈕，所以 `add` 回 `false`
+  /// 實際上只會是「已達數量上限」。
+  void _addToCart(BuildContext context, WidgetRef ref, Product product) {
+    final added = ref.read(cartProvider.notifier).add(product.toCartItem());
+
+    if (!added) {
+      _showMessage(context, '已達庫存上限');
+      return;
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text('已加入購物車'),
+        action: SnackBarAction(
+          label: '查看',
+          onPressed: () => context.push(AppRouter.cart),
+        ),
+      ),
+    );
+  }
+
+  /// 立即購買：加入購物車後直接進購物車頁。
+  void _buyNow(BuildContext context, WidgetRef ref, Product product) {
+    if (!ref.read(cartProvider.notifier).add(product.toCartItem())) {
+      _showMessage(context, '已達庫存上限');
+      return;
+    }
+
+    context.push(AppRouter.cart);
+  }
+
+  /// 客服與收藏沒有後端，以 SnackBar 回饋；加入購物車失敗也走這裡。
   void _showMessage(BuildContext context, String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(message)),
