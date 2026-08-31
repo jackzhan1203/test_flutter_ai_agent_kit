@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_price.dart';
+import 'package:test_flutter_ai_agent_kit/shared/widgets/price_text.dart';
 
 void main() {
   group('formatTwdPrice', () {

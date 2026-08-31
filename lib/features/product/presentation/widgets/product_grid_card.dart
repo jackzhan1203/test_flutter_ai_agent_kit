@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:test_flutter_ai_agent_kit/core/theme/app_colors.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/data/models/product.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_discount_badge.dart';
-import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_image.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_price.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_promo_tag.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_rating.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/stock_status_badge.dart';
+import 'package:test_flutter_ai_agent_kit/shared/widgets/product_image.dart';
 
 /// Grid 版面的卡片間距，同時也是整個 Grid 的外圍 padding。
 const double kProductGridSpacing = 8;

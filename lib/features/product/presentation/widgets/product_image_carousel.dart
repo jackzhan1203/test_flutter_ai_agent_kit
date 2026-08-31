@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:test_flutter_ai_agent_kit/core/theme/app_colors.dart';
-import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_image.dart';
+import 'package:test_flutter_ai_agent_kit/shared/widgets/product_image.dart';
 
 /// 商品圖輪播。
 ///

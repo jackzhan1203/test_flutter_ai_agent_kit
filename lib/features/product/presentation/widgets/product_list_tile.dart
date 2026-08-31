@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:test_flutter_ai_agent_kit/core/theme/app_colors.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/data/models/product.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_discount_badge.dart';
-import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_image.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_price.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_rating.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/stock_status_badge.dart';
+import 'package:test_flutter_ai_agent_kit/shared/widgets/product_image.dart';
 
 /// 單欄（橫式）列表的單一商品項目。點擊行為由外層頁面決定。
 ///

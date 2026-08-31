@@ -13,6 +13,7 @@ import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_review_tile.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/product_spec_row.dart';
 import 'package:test_flutter_ai_agent_kit/features/product/presentation/widgets/stock_status_badge.dart';
+import 'package:test_flutter_ai_agent_kit/shared/widgets/price_text.dart';
 
 /// 標題列由完全透明轉成不透明所需的捲動距離。
 const double _appBarFadeDistance = 40;
