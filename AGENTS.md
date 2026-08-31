@@ -35,6 +35,8 @@ Model 全部手寫（`final` 欄位 + `fromJson` / `toJson` / `copyWith`）。
 2. import 用 package 絕對路徑：`package:test_flutter_ai_agent_kit/...`，不用相對路徑。
 3. 顏色只能取自 `AppColors` —— 禁 `Color(0xFF...)`、禁 `Colors.xxx`。
 4. 資料層一律回傳 `Result<T>`，不把例外或後端型別拋給上層。
+5. **不主動 `git commit`** —— 即使 skill 或流程文件明文要求 commit（例如 `superpowers:brainstorming`
+   的「寫完 spec 後 commit」），也一律先問過使用者才執行。何時進版控由使用者決定。
 
 ---
 
