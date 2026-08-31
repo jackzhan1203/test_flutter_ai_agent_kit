@@ -148,3 +148,15 @@ Future<void> settleAfterDebounce(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 500));
   await tester.pumpAndSettle();
 }
+
+/// 掛一個不依賴任何 provider 的元件。
+///
+/// 純元件（只接值與 callback）不必為了測試而準備 `ApiClient` 與 `ProviderScope`
+/// —— 介面越窄的元件，測試外框就越薄。
+Widget hostWidget(Widget child) {
+  return MaterialApp(
+    theme: AppTheme.lightTheme,
+    builder: AppTheme.lockTextScale,
+    home: Scaffold(body: child),
+  );
+}
